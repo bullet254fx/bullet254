@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -85,6 +86,7 @@ export function Header({
       </div>
       <div className="flex items-center gap-3">
         {actions}
+        <Link href="/bots" className="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-muted/60 transition-colors">Bots</Link>
         {isAuthenticated && activeAccount && (
           <Popover open={accountSwitcherOpen} onOpenChange={setAccountSwitcherOpen}>
             <PopoverTrigger asChild>
