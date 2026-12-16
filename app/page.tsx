@@ -30,6 +30,7 @@ export default function DigitsPage() {
       selectSymbol={trading.selectSymbol}
       currentTick={trading.currentTick}
       lastDigit={trading.lastDigit}
+      recentDigits={trading.recentDigits}
       digitStats={trading.digitStats}
       pipSize={trading.pipSize}
       tradeType={trading.tradeType}

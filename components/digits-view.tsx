@@ -6,6 +6,7 @@ import { Header } from '@/components/custom/header';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CurrentTickDisplay } from './current-tick-display';
 import { DigitStatsBar } from './digit-stats-bar';
+import { DigitMatchAnalyzer } from './digit-match-analyzer';
 import { TradeControls } from './trade-controls';
 import { TradeTypeChips } from '@/components/custom/trade-type-chips';
 import { SymbolSelector } from '@/components/custom/symbol-selector';
@@ -48,6 +49,7 @@ export interface DigitsViewProps {
   selectSymbol: (symbol: string) => void;
   currentTick: Tick | null;
   lastDigit: number | null;
+  recentDigits: number[];
   digitStats: DigitStats;
   pipSize: number;
 
@@ -91,6 +93,7 @@ export function DigitsView({
   selectSymbol,
   currentTick,
   lastDigit,
+  recentDigits,
   digitStats,
   pipSize,
   tradeType,
@@ -231,6 +234,7 @@ export function DigitsView({
                 </div>
               </CardContent>
             </Card>
+            <DigitMatchAnalyzer recentDigits={recentDigits} />
           </>
         )}
       </div>

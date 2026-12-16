@@ -29,6 +29,7 @@ interface UseDigitsTradingReturn {
   selectSymbol: (symbol: string) => void;
   currentTick: Tick | null;
   lastDigit: number | null;
+  recentDigits: number[];
   digitStats: DigitStats;
   tradeType: TradeType;
   setTradeType: (type: TradeType) => void;
@@ -112,6 +113,8 @@ export function useDigitsTrading({ ws, isConnected, isExhausted, isAuthenticated
     [prices, pipSize]
   );
 
+  const recentDigits = useMemo(() => prices.slice(-500).map((price) => getLastDigit(price, pipSize)), [prices, pipSize]);
+
   const lastDigit = useMemo(() => {
     if (currentTick) {
       return getLastDigit(currentTick.quote, pipSize);
@@ -169,6 +172,7 @@ export function useDigitsTrading({ ws, isConnected, isExhausted, isAuthenticated
     selectSymbol,
     currentTick,
     lastDigit,
+    recentDigits,
     digitStats,
     tradeType,
     setTradeType,
